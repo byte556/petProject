@@ -6,7 +6,7 @@ type CreateTaskRequest struct {
 }
 
 type TaskItem struct {
-	ID          string `json:"id"`
+	ID          int32  `json:"id"`
 	Title       string `json:"title"`
 	Description string `json:"description"`
 	IsComplete  bool   `json:"isComplete"`

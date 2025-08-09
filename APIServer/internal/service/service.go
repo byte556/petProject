@@ -1,7 +1,7 @@
 package service
 
 import (
-	"petProject/APIServer/internal/models"
+	"github.com/byte556/petProject/APIServer/pkg/models"
 )
 
 type taskGateway interface {

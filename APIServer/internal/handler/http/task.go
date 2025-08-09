@@ -1,10 +1,10 @@
 package http
 
 import (
+	"github.com/byte556/petProject/APIServer/internal/dto"
+	"github.com/byte556/petProject/APIServer/internal/service"
 	"github.com/gin-gonic/gin"
 	"net/http"
-	"petProject/APIServer/internal/dto"
-	"petProject/APIServer/internal/service"
 )
 
 type TaskHandler struct {

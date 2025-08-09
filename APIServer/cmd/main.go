@@ -1,13 +1,14 @@
 package main
 
 import (
-	"petProject/APIServer/internal/gateway/taskservice/grpc"
-	"petProject/APIServer/internal/handler/http"
-	"petProject/APIServer/internal/service"
+	"github.com/byte556/petProject/APIServer/internal/gateway/taskservice/grpc"
+	"github.com/byte556/petProject/APIServer/internal/handler/http"
+	"github.com/byte556/petProject/APIServer/internal/service"
+	"os"
 )
 
 func main() {
-	addr := ""
+	addr := os.Getenv("GRPC_TASKSERVICE_ADDR")
 	taskservice := grpc.New(addr)
 
 	serv := service.New(taskservice)

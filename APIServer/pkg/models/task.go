@@ -1,9 +1,9 @@
 package models
 
-import "petProject/api/gen/taskservicepb"
+import "github.com/byte556/petProject/api/gen/taskservicepb"
 
 type Task struct {
-	ID          string `json:"id"`
+	ID          int32  `json:"id"`
 	Title       string `json:"title"`
 	Description string `json:"description"`
 	IsComplete  bool   `json:"is_complete"`
@@ -11,4 +11,7 @@ type Task struct {
 
 func TaskFromProto(task *taskservicepb.Task) *Task {
 	return &Task{task.Id, task.Title, task.Description, task.IsComplete}
+}
+func TaskToProto(task *Task) *taskservicepb.Task {
+	return &taskservicepb.Task{Id: task.ID, Title: task.Title, Description: task.Description, IsComplete: task.IsComplete}
 }

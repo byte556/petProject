@@ -2,11 +2,11 @@ package grpc
 
 import (
 	"context"
+	"github.com/byte556/petProject/APIServer/pkg/models"
+	"github.com/byte556/petProject/api/gen/taskservicepb"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
-	"petProject/APIServer/internal/models"
-	"petProject/api/gen/taskservicepb"
 )
 
 type Gateway struct {
