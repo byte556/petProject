@@ -12,7 +12,7 @@ service TaskService {
 }
 
 message Task {
-  string id = 1;
+  int32 id = 1;
   string title = 2;
   string description = 3;
   bool isComplete = 4;

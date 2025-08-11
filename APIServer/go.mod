@@ -1,9 +1,10 @@
-module petProject
+module github.com/byte556/petProject/APIServer
 
 go 1.24.1
 
 require (
 	github.com/gin-gonic/gin v1.10.1
+	github.com/lib/pq v1.10.9
 	google.golang.org/grpc v1.74.2
 	google.golang.org/protobuf v1.36.6
 )

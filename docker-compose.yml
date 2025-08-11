@@ -1,0 +1,58 @@
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: tasksdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d tasksdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  migrate:
+    image: migrate/migrate
+    command: [
+      "-path", "/migrations",
+      "-database", "postgres://user:password@db:5432/tasksdb?sslmode=disable",
+      "up"
+    ]
+    volumes:
+      - ./taskservice/migrations:/migrations
+    depends_on:
+      db:
+        condition: service_healthy
+
+  apiservice:
+    build:
+      context: .
+      dockerfile: APIServer/Dockerfile
+    depends_on:
+      - db
+      - migrate
+      - taskservice
+    environment:
+      GRPC_TASKSERVICE_ADDR: "taskservice:8081"
+    ports:
+      - "8080:8080"
+
+  taskservice:
+    build:
+      context: .
+      dockerfile: taskservice/Dockerfile
+    depends_on:
+      - db
+      - migrate
+    environment:
+      DATABASE_URL: "postgres://user:password@db:5432/tasksdb?sslmode=disable"
+    ports:
+      - "8081:8081"
+    
+
+volumes:
+  pgdata:
