@@ -10,11 +10,11 @@ import (
 )
 
 type Gateway struct {
-	addr string
+	client taskservicepb.TaskServiceClient
 }
 
-func (g Gateway) getClient() (taskservicepb.TaskServiceClient, error) {
-	conn, err := grpc.NewClient(g.addr, grpc.WithTransportCredentials(insecure.NewCredentials()))
+func getClient(addr string) (taskservicepb.TaskServiceClient, error) {
+	conn, err := grpc.NewClient(addr, grpc.WithTransportCredentials(insecure.NewCredentials()))
 	if err != nil {
 		return nil, err
 	}
@@ -22,11 +22,7 @@ func (g Gateway) getClient() (taskservicepb.TaskServiceClient, error) {
 	return c, nil
 }
 func (g Gateway) GetAllTasks() ([]models.Task, error) {
-	serv, err := g.getClient()
-	if err != nil {
-		return nil, err
-	}
-	tasks, err := serv.GetAllTasks(context.Background(), &emptypb.Empty{})
+	tasks, err := g.client.GetAllTasks(context.Background(), &emptypb.Empty{})
 	if err != nil {
 		return nil, err
 	}
@@ -40,35 +36,28 @@ func (g Gateway) GetAllTasks() ([]models.Task, error) {
 }
 
 func (g Gateway) CreateTask(title, description string) error {
-	serv, err := g.getClient()
-	if err != nil {
-		return err
-	}
+
 	args := &taskservicepb.CreateTaskRequest{Title: title, Description: description}
-	_, err = serv.CreateTask(context.Background(), args)
+	_, err := g.client.CreateTask(context.Background(), args)
 	return err
 }
 
 func (g Gateway) DeleteTask(id string) error {
-	serv, err := g.getClient()
-	if err != nil {
-		return err
-	}
 	args := &taskservicepb.DeleteTaskRequest{Id: id}
-	_, err = serv.DeleteTask(context.Background(), args)
+	_, err := g.client.DeleteTask(context.Background(), args)
 	return err
 }
 
 func (g Gateway) MarkComplete(id string) error {
-	serv, err := g.getClient()
-	if err != nil {
-		return err
-	}
 	args := &taskservicepb.MarkTaskDoneRequest{Id: id}
-	_, err = serv.MarkTaskDone(context.Background(), args)
+	_, err := g.client.MarkTaskDone(context.Background(), args)
 	return err
 }
 
 func New(addr string) *Gateway {
-	return &Gateway{addr: addr}
+	client, err := getClient(addr)
+	if err != nil {
+		panic(err)
+	}
+	return &Gateway{client}
 }

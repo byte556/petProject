@@ -46,7 +46,7 @@ func (r Repository) DeleteTask(id string) error {
 }
 
 func (r Repository) MarkComplete(id string) error {
-	query := `UPDATE tasks SET isComplete = true WHERE id = $1`
+	query := `UPDATE tasks SET is_complete = true WHERE id = $1`
 	_, err := r.db.Exec(query, id)
 	return err
 }
